@@ -106,11 +106,11 @@ pages['eco-shop']=home;
 pages.partnerships=partnerships;
 const originalRender=render;
 render();
-if(decodeURIComponent(location.hash.slice(1)).replace(/^\\/+/, '').split('?')[0]==='eco-shop'){
+if(decodeURIComponent(location.hash.slice(1)).replace(/^\/+/, '').split('?')[0]==='eco-shop'){
   document.getElementById('eco-shop')?.scrollIntoView({behavior:'smooth'});
 }
 window.addEventListener('hashchange',function(){
-  if(decodeURIComponent(location.hash.slice(1)).replace(/^\\/+/, '').split('?')[0]==='eco-shop'){
+  if(decodeURIComponent(location.hash.slice(1)).replace(/^\/+/, '').split('?')[0]==='eco-shop'){
     requestAnimationFrame(()=>document.getElementById('eco-shop')?.scrollIntoView({behavior:'smooth'}));
   }
 });
