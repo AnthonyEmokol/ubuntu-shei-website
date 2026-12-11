@@ -1,0 +1,27 @@
+name: Extract website ZIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract website files
+        run: |
+          unzip -o Ubuntu-SHEI-Website-Vercel-Ready.zip -d .
+          test -f index.html
+          test -d assets
+      - name: Commit extracted website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html about.html programmes.html eco-shop.html impact.html partnerships.html volunteer.html donate.html contact.html assets README.md vercel.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract Ubuntu SHEI website files"
+            git push
+          else
+            echo "No extracted website changes to commit."
+          fi
