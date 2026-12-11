@@ -92,8 +92,20 @@ function partnerships(){return banner('partnerships')+'<section class="section">
 function initMarket(){if(!document.getElementById('marketGrid'))return;paint();paintCart();document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{selected=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));paint();});document.getElementById('marketSearch').oninput=e=>{search=e.target.value.toLowerCase().trim();paint();};document.getElementById('marketGrid').addEventListener('click',e=>{let b=e.target.closest('[data-open]');if(b){openProduct(b.dataset.open);return;}b=e.target.closest('[data-card-step]');if(b){const o=document.getElementById('q-'+b.dataset.id);o.textContent=Math.max(1,Math.min(99,+o.textContent + +b.dataset.cardStep));return;}b=e.target.closest('[data-add]');if(b){add(b.dataset.add,+document.getElementById('q-'+b.dataset.add).textContent);return;}b=e.target.closest('[data-buy]');if(b){add(b.dataset.buy,1);document.getElementById('marketCheckout').scrollIntoView({behavior:'smooth'});}});const d=document.getElementById('productDialog');d.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeProduct();return;}let b=e.target.closest('[data-photo]');if(b){document.getElementById('detailMainImage').src=b.dataset.photo;d.querySelectorAll('.detail-thumb').forEach(x=>x.classList.toggle('active',x===b));return;}b=e.target.closest('[data-detail-step]');if(b){const o=document.getElementById('detailQty');o.textContent=Math.max(1,Math.min(99,+o.textContent + +b.dataset.detailStep));return;}b=e.target.closest('[data-detail-add]');if(b){add(b.dataset.detailAdd,+document.getElementById('detailQty').textContent);closeProduct();return;}b=e.target.closest('[data-detail-buy]');if(b){add(b.dataset.detailBuy,+document.getElementById('detailQty').textContent);closeProduct();document.getElementById('marketCheckout').scrollIntoView({behavior:'smooth'});}});document.getElementById('marketCartLines').addEventListener('click',e=>{let b=e.target.closest('[data-cart-step]');if(b){cart[b.dataset.id]=Math.max(0,(cart[b.dataset.id]||0)+ +b.dataset.cartStep);if(!cart[b.dataset.id])delete cart[b.dataset.id];paintCart();return;}b=e.target.closest('[data-remove]');if(b){delete cart[b.dataset.remove];paintCart();}});document.getElementById('marketOrderForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;if(!qty()){alert('Add at least one item first.');return;}const data=Object.fromEntries(new FormData(f));const lines=Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);return '- '+p.name+' × '+cart[id];});const msg=['UBUNTU SHEI ECO MARKET — ORDER / SERVICE REQUEST'].concat(lines,['','Customer details:'],Object.entries(data).map(x=>x[0]+': '+x[1]),['','Please confirm availability, specifications, final prices and delivery/service arrangements before payment.']).join('\n');window.location.assign('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));});}
 const originalInitForms=initForms;
 initForms=function(){originalInitForms();initMarket();};
-pages['eco-shop']=ecoShop;
+// The Eco Market is a section of the main Ubuntu SHEI website, not a separate page.
+const mainHome=home;
+home=function(){return mainHome()+ecoShop().replace(banner('eco-shop'),'');};
+pages.home=home;
+pages['eco-shop']=home;
 pages.partnerships=partnerships;
 const originalRender=render;
 render();
+if(location.hash.replace(/^#\\/?/,'').split('?')[0]==='eco-shop'){
+  document.getElementById('eco-shop')?.scrollIntoView({behavior:'smooth'});
+}
+window.addEventListener('hashchange',function(){
+  if(location.hash.replace(/^#\\/?/,'').split('?')[0]==='eco-shop'){
+    requestAnimationFrame(()=>document.getElementById('eco-shop')?.scrollIntoView({behavior:'smooth'}));
+  }
+});
 })();
