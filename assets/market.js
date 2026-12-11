@@ -94,7 +94,7 @@ const originalInitForms=initForms;
 initForms=function(){originalInitForms();initMarket();};
 // The Eco Market is a section of the main Ubuntu SHEI website, not a separate page.
 const mainHome=home;
-home=function(){return mainHome()+ecoShop().replace(banner('eco-shop'),'');};
+home=function(){return mainHome()+ecoShop().replace(banner('eco-shop'),'').replace('<section class="section market-section">','<section id="eco-shop" class="section market-section">');};
 pages.home=home;
 pages['eco-shop']=home;
 pages.partnerships=partnerships;
